@@ -1,0 +1,36 @@
+# 6. Architecture – Stage 1 (0–1,000 Decks)
+
+**Principle: Simple. Fast. Learn.**
+
+## Technology Stack
+
+| Layer          | Technology                         | Justification |
+|----------------|------------------------------------|---------------|
+| **Frontend**   | Next.js (Vercel)                   | Great DX, static optimisation, CDN |
+| **API**        | Node.js + Express (EC2/Render)     | Familiar, fast to iterate |
+| **Database**   | PostgreSQL (RDS, single instance)  | ACID, relational, handles current scale |
+| **Storage**    | S3                                 | Durable, cheap, serverless |
+| **Queue**      | Redis + BullMQ                     | Simple, no infra overhead |
+| **AI**         | OpenAI API (GPT-4) + heuristics    | Faster iteration than custom models |
+| **Auth**       | Cognito                            | Managed, social logins, MFA |
+| **Payments**   | Stripe                             | Developer‑friendly, webhooks |
+| **Idempotency**| DynamoDB (TTL 24h)                 | Scalable key‑value store |
+| **Observability**| CloudWatch + structured logs       | Good enough for MVP |
+
+## Security Foundations
+
+- **Encryption at rest**: KMS for S3 and RDS.
+- **Encryption in transit**: TLS 1.3 everywhere.
+- **Authentication**: Cognito with JWTs; API Gateway authorizers.
+- **Row‑level security**: Postgres policies ensure investors see only matched startups.
+- **Audit logging**: CloudTrail + application logs with `requestId` for tracing.
+- **IAM least privilege**: Separate roles for each service.
+
+## Why Not More?
+
+- **No custom ML** – 300 decks insufficient; heuristics are faster and good enough.
+- **No vector search** – PostgreSQL filtering suffices at this scale.
+- **No read replicas** – Single instance handles load.
+- **No EventBridge** – SQS + Lambda chaining simpler.
+
+> *Build for now, but architect for tomorrow.*

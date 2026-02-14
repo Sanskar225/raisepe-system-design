@@ -1,0 +1,27 @@
+# 11. Blind Spots & Competitor Analysis
+
+## What Both RaisePe and WoodenScale Miss
+
+| Gap                          | Opportunity |
+|------------------------------|-------------|
+| **No full lifecycle**        | Both stop at the intro. Add **deal room** (secure document sharing, Q&A) and **due diligence workflow** (term sheets, e‑signatures). |
+| **No investor activity signal** | Founders don't know which VCs are *actively deploying* capital. Show "these 5 VCs have funded similar startups in the last 30 days." |
+| **Exposure vs exclusivity tension** | Founders want broad exposure; investors want scarcity. Build **reputation controls** (e.g., only top 10% of decks shown to investors) to maintain trust. |
+
+## If I Built a Competitor Tomorrow
+
+I would invert the model:
+
+1. **Start with investor‑side analytics** – Give VCs tools they'll pay for ($50k+/year): engagement dashboards, market trends, portfolio monitoring.
+2. **Add founder tools second** – Once demand is proven.
+3. **Offer founders free access** – Network effects, but revenue already secured.
+
+**Revenue secured first. Network effects second.** This solves the cold‑start problem and aligns incentives.
+
+---
+
+## Marketplace Psychology
+
+> *"Founders want exposure. Investors want exclusivity."*
+
+A marketplace must balance access and scarcity simultaneously – otherwise one side churns. Algorithms alone cannot solve this; it requires quality gates and reputation systems.

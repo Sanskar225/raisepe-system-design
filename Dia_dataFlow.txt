@@ -1,0 +1,22 @@
+┌──────────┐    ┌──────────┐    ┌──────────┐    ┌──────────┐
+│ Founder   │ -> │ API      │ -> │ Validation│ -> │ S3       │
+│ Uploads   │    │ Gateway  │    │ Lambda   │    │ Storage  │
+└──────────┘    └──────────┘    └──────────┘    └──────────┘
+                                                       |
+                                                       v
+┌──────────┐    ┌──────────┐    ┌──────────┐    ┌──────────┐
+│ Postgres │ <- │ Match    │ <- │ GPT-4    │ <- │ Textract │
+│ Results  │    │ Engine   │    │ Analysis │    │ Extract  │
+└──────────┘    └──────────┘    └──────────┘    └──────────┘
+                                                       |
+                                                       v
+┌──────────┐    ┌──────────┐    ┌──────────┐
+│ Investor │ <- │ Queue    │    │ Feedback │
+│ Digest   │    │ Notify   │    │ Loop     │
+└──────────┘    └──────────┘    └──────────┘
+
+
+
+PENDING ──→ INTERESTED ──→ INTRO_SENT ──→ MEETING_SCHEDULED ──→ MEETING_COMPLETED ──→ FUNDED
+   │            │               │                  │                      │               │
+   └── PASSED ──┴─── PASSED ────┴─── PASSED ───────┴─── PASSED ───────────┴─── PASSED ───┘

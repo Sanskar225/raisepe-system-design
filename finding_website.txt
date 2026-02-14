@@ -1,0 +1,17 @@
+# 1. Executive Thesis
+
+Fundraising is a **behavioral coordination problem** disguised as a document problem.
+
+- **WoodenScale** optimizes documents (guided creation, outreach automation, human experts).
+- **RaisePe** attempts to optimize **coordination** – building a two‑sided marketplace where founders and investors find each other through structured data and AI matching.
+
+**I select RaisePe as fundamentally stronger** – but only if it pivots from “AI scoring” to **“Investor Engagement Intelligence.”**
+
+> *This is not a model accuracy problem. It is a trust calibration problem.*
+
+The risk is not technical infrastructure. The risk is:
+- Cold‑start dynamics
+- Misaligned incentives
+- The gap between what AI can generate and what humans actually trust
+
+If RaisePe fails, it will not be because the AI wasn’t sophisticated enough. It will be because investors didn’t trust the matches, founders didn’t get intros, and the marketplace never tipped.

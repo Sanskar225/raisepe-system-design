@@ -1,0 +1,33 @@
+# 5. Data Flow & Automation Layers
+┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐
+│ Founder │ -> │ API │ -> │ Validation│ -> │ S3 │
+│ Uploads │ │ Gateway │ │ Lambda │ │ Storage │
+└──────────┘ └──────────┘ └──────────┘ └──────────┘
+|
+v
+┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐
+│ Postgres │ <- │ Match │ <- │ GPT-4 │ <- │ Textract │
+│ Results │ │ Engine │ │ Analysis │ │ Extract │
+└──────────┘ └──────────┘ └──────────┘ └──────────┘
+|
+v
+┌──────────┐ ┌──────────┐ ┌──────────┐
+│ Investor │ <- │ Queue │ │ Feedback │
+│ Digest │ │ Notify │ │ Loop │
+└──────────┘ └──────────┘ └──────────┘
+## End‑to‑End Data Pipeline
+
+
+
+## Automation Layers
+
+- **File validation** – Lambda checks size, type, virus scan (ClamAV).
+- **AI pipeline orchestration** – SQS queues messages between Textract, GPT‑4, and scoring workers.
+- **Email notifications** – SES sends analysis‑complete, new‑match, and digest emails.
+- **Upgrade nudges** – Based on user engagement (e.g., viewed matches but no intro).
+- **Daily investor digests** – Scheduled cron job queries new matches and sends email.
+- **Post‑meeting feedback** – 1‑click rating stored; triggers model retraining pipeline (when dataset sufficient).
+
+## Idempotency
+
+All state‑changing endpoints accept an `Idempotency-Key` header. Keys are stored in DynamoDB with a 24‑hour TTL. Duplicate requests return the original response (409 Conflict).
